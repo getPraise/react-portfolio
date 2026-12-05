@@ -74,35 +74,40 @@ const About = ({ theme }) => {
         </div>
 
         <h3 className={styles.sectionTitle}>Academic Performance</h3>
-        <div className={styles.chartContainer}>
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart
-              data={ACADEMIC_DATA}
-              margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
-              <XAxis dataKey="semester" stroke={chartColors.axis} />
-              <YAxis stroke={chartColors.axis} domain={[6, 9]} />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: chartColors.tooltipBg,
-                  border: `1px solid ${chartColors.tooltipBorder}`,
-                  borderRadius: "8px",
-                }}
-                labelStyle={{ color: chartColors.tooltipText }}
-                itemStyle={{ color: chartColors.tooltipText }}
-              />
-              <Line
-                type="monotone"
-                dataKey="gpa"
-                stroke={chartColors.line}
-                strokeWidth={2}
-                dot={{ fill: chartColors.line }}
-                activeDot={{ r: 8, stroke: chartColors.line }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
+<div className={styles.chartContainer}>
+  <ResponsiveContainer width="100%" height="100%">
+    <LineChart
+      data={ACADEMIC_DATA}
+      margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+    >
+      <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
+      <XAxis dataKey="semester" stroke={chartColors.axis} />
+      <YAxis
+        stroke={chartColors.axis}
+        domain={[60, 90]}
+        unit="%"
+      />
+      <Tooltip
+        formatter={(value: number) => [`${value}%`, "Percentage"]}
+        contentStyle={{
+          backgroundColor: chartColors.tooltipBg,
+          border: `1px solid ${chartColors.tooltipBorder}`,
+          borderRadius: "8px",
+        }}
+        labelStyle={{ color: chartColors.tooltipText }}
+        itemStyle={{ color: chartColors.tooltipText }}
+      />
+      <Line
+        type="monotone"
+        dataKey="percentage"
+        stroke={chartColors.line}
+        strokeWidth={2}
+        dot={{ fill: chartColors.line }}
+        activeDot={{ r: 8, stroke: chartColors.line }}
+      />
+    </LineChart>
+  </ResponsiveContainer>
+</div>
 
         <h3 className={styles.sectionTitle}>Certifications</h3>
         <div className={styles.certificatesGrid}>
